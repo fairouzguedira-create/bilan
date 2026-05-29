@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Se donner des elles  Bilan de compétences Ikigaï</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #FAF7F2;
+      --sand: #EDE8DF;
+      --corail: #E8735A;
+      --corail-light: #F2A090;
+      --corail-pale: #FBE8E4;
+      --corail-deep: #C45A42;
+      --sage: #7D9B8A;
+      --gold: #B8966E;
+      --text: #2A2420;
+      --text-light: #6B5F58;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--cream);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      text-align: center; padding: 80px 24px;
+      position: relative;
+      background: linear-gradient(160deg, #FBE8E4 0%, #FAF7F2 50%, #EDE8DF 100%);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -100px; right: -100px;
+      width: 520px; height: 520px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,115,90,0.15) 0%, transparent 70%);
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: -80px; left: -80px;
+      width: 400px; height: 400px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(125,155,138,0.1) 0%, transparent 70%);
+    }
+    .hero-eyebrow {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.25em;
+      text-transform: uppercase; color: var(--corail);
+      margin-bottom: 28px;
+      opacity: 0; animation: fadeUp 0.8s ease forwards 0.2s;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(56px, 9vw, 104px);
+      font-weight: 300; line-height: 1.02;
+      color: var(--text); margin-bottom: 24px;
+      opacity: 0; animation: fadeUp 0.8s ease forwards 0.4s;
+    }
+    .hero h1 em { font-style: italic; color: var(--corail); }
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(18px, 2.5vw, 24px);
+      font-weight: 300; font-style: italic;
+      color: var(--text-light); max-width: 600px; margin-bottom: 56px;
+      opacity: 0; animation: fadeUp 0.8s ease forwards 0.6s;
+    }
+    .hero-cta { opacity: 0; animation: fadeUp 0.8s ease forwards 0.8s; }
+
+    /* ── LAYOUT ── */
+    .section { padding: 80px 5%; max-width: 900px; margin: 0 auto; }
+    .section-full { padding: 80px 24px; }
+    .section-inner { max-width: 900px; margin: 0 auto; padding: 0 5%; }
+
+    /* ── TYPOGRAPHY ── */
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 4vw, 50px);
+      font-weight: 300; line-height: 1.2;
+      color: var(--text); margin-bottom: 32px;
+    }
+    h2 em { font-style: italic; color: var(--corail); }
+    h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px; font-weight: 600;
+      color: var(--text); margin-bottom: 8px;
+    }
+    p { font-size: 16px; color: var(--text-light); margin-bottom: 20px; font-weight: 300; }
+    p strong { color: var(--text); font-weight: 500; }
+
+    /* ── DIVIDER ── */
+    .divider { width: 50px; height: 1px; background: var(--corail); opacity: 0.45; margin: 0 auto 48px; }
+
+    /* ── HOOK ── */
+    .hook-intro {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 300; line-height: 1.45; color: var(--text); margin-bottom: 32px;
+    }
+    .hook-intro em { font-style: italic; color: var(--corail); }
+
+    /* ── VARIATIONS ── */
+    .variations {
+      background: var(--corail-pale); border-radius: 16px;
+      padding: 36px 40px; margin: 36px 0;
+      border-left: 3px solid var(--corail-light);
+    }
+    .variation-item {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px; font-style: italic; font-weight: 300;
+      color: var(--text-light); padding: 14px 0;
+      border-bottom: 1px solid rgba(232,115,90,0.15); line-height: 1.55;
+    }
+    .variation-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .variation-item::before { content: '→ '; color: var(--corail); font-style: normal; }
+
+    /* ── IKIGAI  fond corail doux ── */
+    .ikigai-bg {
+      background: linear-gradient(135deg, var(--corail) 0%, #D4614A 100%);
+    }
+    .ikigai-bg .section-inner h2 { color: white; }
+    .ikigai-bg .section-inner h2 em { color: rgba(255,255,255,0.75); font-style: italic; }
+    .ikigai-bg .section-inner p { color: rgba(255,255,255,0.75); }
+
+    .ikigai-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 18px; margin-top: 44px;
+    }
+    .ikigai-card {
+      border-radius: 12px; padding: 30px 26px;
+      transition: transform 0.3s ease;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .ikigai-card:hover { transform: translateY(-4px); background: rgba(255,255,255,0.18); }
+    .ikigai-card-icon { font-size: 26px; margin-bottom: 14px; }
+    .ikigai-card h3 { font-size: 19px; color: white; margin-bottom: 8px; }
+    .ikigai-card p { font-size: 14px; color: rgba(255,255,255,0.7); margin-bottom: 0; }
+
+    .ikigai-conclusion {
+      margin-top: 36px; padding: 28px 32px;
+      border: 1px solid rgba(255,255,255,0.25); border-radius: 12px; text-align: center;
+      background: rgba(255,255,255,0.1);
+    }
+    .ikigai-conclusion p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(19px, 2.5vw, 26px);
+      font-style: italic; font-weight: 300;
+      color: white !important; margin-bottom: 0;
+    }
+    .ikigai-conclusion span { color: rgba(255,255,255,0.8); }
+
+    /* ── PARCOURS ── */
+    .parcours-steps { margin-top: 44px; }
+    .step {
+      display: flex; gap: 26px; align-items: flex-start;
+      padding: 28px 0; border-bottom: 1px solid var(--sand);
+    }
+    .step:last-child { border-bottom: none; }
+    .step-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 46px; font-weight: 300;
+      color: var(--corail); opacity: 0.45; line-height: 1; min-width: 44px;
+    }
+    .step-content h3 { font-size: 20px; margin-bottom: 6px; }
+    .step-content p { margin-bottom: 0; font-size: 15px; }
+
+    /* ── FORMULES ── */
+    .formules-section {
+      background: linear-gradient(160deg, var(--corail-pale) 0%, #EDE8DF 100%);
+      padding: 80px 24px;
+    }
+    .formules-title { text-align: center; margin-bottom: 16px; }
+    .formules-subtitle {
+      text-align: center; font-size: 16px; color: var(--text-light);
+      max-width: 520px; margin: 0 auto 56px; font-weight: 300;
+    }
+
+    .cards-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 24px; max-width: 1100px; margin: 0 auto; align-items: start; padding: 0 3%;
+    }
+
+    .card {
+      background: var(--cream); border-radius: 20px; padding: 40px 32px;
+      position: relative; transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1.5px solid transparent;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 48px rgba(232,115,90,0.12);
+    }
+
+    /* Card featured  fond corail */
+    .card.featured {
+      background: var(--corail);
+      border-color: var(--corail-deep);
+      transform: scale(1.03);
+    }
+    .card.featured:hover {
+      transform: scale(1.03) translateY(-6px);
+      box-shadow: 0 24px 56px rgba(232,115,90,0.35);
+    }
+    .card.featured .card-name,
+    .card.featured .card-price,
+    .card.featured .card-hours { color: white; }
+    .card.featured .card-tagline { color: rgba(255,255,255,0.75); }
+    .card.featured .feature-item { color: rgba(255,255,255,0.9); border-color: rgba(255,255,255,0.15); }
+    .card.featured .feature-dot { background: white; }
+    .card.featured .card-badge { background: rgba(255,255,255,0.2); color: white; }
+    .card.featured .card-name em { color: rgba(255,255,255,0.85); }
+
+    .card-badge {
+      display: inline-block;
+      font-size: 10px; font-weight: 500; letter-spacing: 0.18em;
+      text-transform: uppercase; padding: 5px 14px;
+      border-radius: 20px; background: var(--corail-pale);
+      color: var(--corail); margin-bottom: 24px;
+    }
+
+    .card-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px; font-weight: 300; line-height: 1;
+      color: var(--text); margin-bottom: 6px;
+    }
+    .card-name em { font-style: italic; color: var(--corail); }
+
+    .card-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px; font-style: italic;
+      color: var(--text-light); margin-bottom: 28px; display: block;
+    }
+
+    .card-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 52px; font-weight: 300; line-height: 1;
+      color: var(--text); margin-bottom: 4px;
+    }
+    .card-hours {
+      font-size: 13px; color: var(--text-light);
+      margin-bottom: 32px; font-weight: 300; line-height: 1.5;
+    }
+
+    .features-list { margin-bottom: 32px; }
+    .feature-item {
+      display: flex; gap: 12px; align-items: flex-start;
+      padding: 10px 0; border-bottom: 1px solid rgba(44,36,32,0.07);
+      color: var(--text); font-size: 14px; font-weight: 300;
+    }
+    .feature-item:last-child { border-bottom: none; }
+    .feature-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--corail); margin-top: 7px; flex-shrink: 0;
+    }
+
+    .card-cta {
+      display: block; width: 100%; padding: 14px 20px;
+      border-radius: 50px; text-align: center;
+      font-size: 13px; font-weight: 500; letter-spacing: 0.04em;
+      text-decoration: none; cursor: pointer; border: none;
+      transition: all 0.3s ease;
+    }
+    .card-cta-outline {
+      background: transparent; color: var(--corail);
+      border: 1.5px solid var(--corail);
+    }
+    .card-cta-outline:hover { background: var(--corail); color: white; }
+    .card-cta-filled {
+      background: white; color: var(--corail);
+      border: none; font-weight: 500;
+    }
+    .card-cta-filled:hover {
+      background: var(--cream);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    }
+
+    /* ── FINANCEMENT ── */
+    .financement-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px;
+    }
+    .financement-card {
+      background: var(--corail-pale); border-radius: 14px; padding: 32px 28px;
+      border: 1px solid rgba(232,115,90,0.2);
+    }
+    .financement-card h3 { font-size: 18px; color: var(--text); margin-bottom: 16px; }
+    .financement-card p { font-size: 14px; margin-bottom: 10px; color: var(--text-light); }
+    .badge {
+      display: inline-block; background: var(--sage); color: white;
+      font-size: 10px; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 5px 12px;
+      border-radius: 20px; margin-right: 6px; margin-bottom: 6px;
+    }
+
+    /* ── RÉSULTATS ── */
+    .resultats {
+      background: linear-gradient(135deg, var(--corail-pale) 0%, #EDE8DF 100%);
+      border-radius: 20px; padding: 52px 48px; margin: 40px 0;
+      border: 1px solid rgba(232,115,90,0.15);
+    }
+    .resultat-item {
+      display: flex; gap: 14px; align-items: flex-start; margin-bottom: 18px;
+    }
+    .resultat-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--corail); margin-top: 9px; flex-shrink: 0;
+    }
+    .resultat-item p { margin-bottom: 0; font-size: 16px; color: var(--text); font-weight: 300; }
+    .resultat-final {
+      margin-top: 28px; padding-top: 28px;
+      border-top: 1px solid rgba(232,115,90,0.2);
+    }
+    .resultat-final p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(20px, 2.5vw, 26px);
+      font-style: italic; font-weight: 400;
+      color: var(--text) !important; margin-bottom: 0;
+    }
+    .resultat-final strong { color: var(--corail) !important; }
+
+    /* ── CTA FINAL  fond corail doux ── */
+    .cta-section {
+      text-align: center; padding: 80px 24px;
+      background: linear-gradient(135deg, var(--corail) 0%, #D4614A 100%);
+    }
+    .cta-section h2 { color: white; max-width: 580px; margin: 0 auto 16px; }
+    .cta-section h2 em { color: rgba(255,255,255,0.8); }
+    .cta-section p { color: rgba(255,255,255,0.75); max-width: 460px; margin: 0 auto 40px; }
+
+    .btn-primary {
+      display: inline-block; padding: 16px 36px; border-radius: 50px;
+      font-size: 14px; font-weight: 500; letter-spacing: 0.05em;
+      text-decoration: none; background: white; color: var(--corail);
+      transition: all 0.3s ease;
+    }
+    .btn-primary:hover {
+      background: var(--cream); transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .cards-grid { grid-template-columns: 1fr; max-width: 480px; }
+      .card.featured { transform: scale(1); }
+      .card.featured:hover { transform: translateY(-6px); }
+      .ikigai-grid { grid-template-columns: 1fr; }
+      .financement-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .resultats { padding: 36px 24px; }
+      .variations { padding: 24px 20px; }
+      .step { gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-eyebrow">Bilan de compétences · Méthode Ikigaï</div>
+  <h1>Se donner<br /><em>des elles</em></h1>
+  <p class="hero-subtitle">Trouve ton cap. Reprends les rênes.<br />Vis une vie professionnelle qui te ressemble vraiment.</p>
+  <div class="hero-cta">
+    <a href="https://wa.me/33675184405?text=Bonjour%20Fairouz%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20programme%20Se%20donner%20des%20elles" class="btn-primary" style="background:var(--corail);color:white;">Me contacter sur WhatsApp</a>
+  </div>
+</section>
+
+<!-- ── HOOK ── -->
+<div class="section">
+  <p class="hook-intro">Tu fais bien ton travail. Mais quelque chose<br /><em>ne va plus.</em></p>
+  <p>Tu te lèves le matin avec cette sensation sourde que ce poste n'est plus pour toi. Peut-être que tu t'ennuies. Peut-être que tu t'épuises à faire quelque chose qui n'a plus de sens. Peut-être que tu sais que tu vaux plus  ou autre chose  mais tu ne sais pas encore quoi ni comment.</p>
+  <p>Tu continues. Tu tiens. Mais au fond, <strong>tu attends.</strong></p>
+  <p style="font-family:'Cormorant Garamond',serif;font-size:20px;font-style:italic;color:var(--corail);font-weight:400;">Ce programme est pour toi.</p>
+
+  <div class="variations">
+    <div class="variation-item">Tu es salariée et tu veux évoluer en interne, changer de voie ou préparer une reconversion  mais tu ne sais pas par où commencer.</div>
+    <div class="variation-item">Tu reviens d'un arrêt maladie, d'une maternité, d'une expatriation  et tu ne sais plus très bien qui tu es professionnellement.</div>
+    <div class="variation-item">Tu as plus de 55 ans et tu veux anticiper ta prochaine étape  retraite, transition, nouveau chapitre  sans la subir.</div>
+    <div class="variation-item">Tu es entrepreneure et ton activité a besoin d'un nouveau souffle  retrouver le plaisir, l'alignement, l'équilibre.</div>
+  </div>
+
+  <p style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--text);font-weight:400;font-style:italic;">"Se donner des elles", c'est fait pour toutes celles qui veulent arrêter d'attendre et <strong>commencer à choisir.</strong></p>
+</div>
+
+<!-- ── IKIGAÏ ── -->
+<section class="section-full ikigai-bg">
+  <div class="section-inner">
+    <div class="divider" style="background:white;opacity:0.4;"></div>
+    <h2>La méthode : <em>l'Ikigaï</em></h2>
+    <p>Une philosophie japonaise qui t'invite à explorer quatre dimensions essentielles pour trouver l'alignement entre qui tu es et ce que tu fais.</p>
+    <div class="ikigai-grid">
+      <div class="ikigai-card">
+        <div class="ikigai-card-icon">🔵</div>
+        <h3>Ce que tu aimes profondément</h3>
+        <p>Ce qui t'anime, te donne de l'énergie, te fait perdre la notion du temps.</p>
+      </div>
+      <div class="ikigai-card">
+        <div class="ikigai-card-icon">🟢</div>
+        <h3>Ce pour quoi tu es faite</h3>
+        <p>Tes talents, tes compétences, ce que tu fais naturellement mieux que les autres.</p>
+      </div>
+      <div class="ikigai-card">
+        <div class="ikigai-card-icon">🟡</div>
+        <h3>Ce dont le monde a besoin</h3>
+        <p>La contribution que tu veux apporter, le sens que tu veux donner à ton travail.</p>
+      </div>
+      <div class="ikigai-card">
+        <div class="ikigai-card-icon">🔴</div>
+        <h3>Ce qui peut te faire vivre</h3>
+        <p>Un projet professionnel réaliste et viable, qui te permet d'avancer concrètement.</p>
+      </div>
+    </div>
+    <div class="ikigai-conclusion">
+      <p>Ton Ikigaï, c'est là où ces quatre cercles se rejoignent.<br /><span>C'est ton cap. Et c'est ce qu'on va trouver ensemble.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ── PARCOURS ── -->
+<div class="section">
+  <div class="divider"></div>
+  <h2>Comment ça se passe</h2>
+  <p>Des séances individuelles d'1h30, <strong>en visio (Zoom) ou en présentiel</strong> aux alentours de Neuilly-sur-Seine (92), selon ce qui te convient.</p>
+  <p>Le parcours s'articule en trois temps :</p>
+  <div class="parcours-steps">
+    <div class="step">
+      <div class="step-number">1</div>
+      <div class="step-content">
+        <h3>Se retrouver</h3>
+        <p>Qui suis-je vraiment ? Quelles sont mes ressources, mes valeurs, mes moteurs profonds ? On fait le point sans jugement, avec bienveillance et profondeur.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-number">2</div>
+      <div class="step-content">
+        <h3>Explorer</h3>
+        <p>Quelles pistes m'attirent ? Qu'est-ce qui est possible, désirable, réaliste pour moi ? On ouvre le champ des possibles avant de les affiner.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-number">3</div>
+      <div class="step-content">
+        <h3>Décider et agir</h3>
+        <p>Quel est mon cap ? Comment je l'atteins concrètement et sereinement ? On construit ton plan d'action, étape par étape.</p>
+      </div>
+    </div>
+  </div>
+  <p style="margin-top:28px;font-size:14px;color:var(--text-light);">Entre les séances, tu avances à ton rythme avec des supports adaptés. À la fin du parcours, tu reçois un <strong>document de synthèse</strong>  ton bilan, ta boussole.</p>
+</div>
+
+<!-- ── FORMULES ── -->
+<section class="formules-section">
+  <div class="formules-title">
+    <div class="divider"></div>
+    <h2>Choisir <em>ta formule</em></h2>
+  </div>
+  <p class="formules-subtitle">Trois niveaux d'accompagnement selon là où tu en es et ce dont tu as besoin.</p>
+
+  <div class="cards-grid">
+
+    <!-- ÉTINCELLE -->
+    <div class="card">
+      <span class="card-badge">Formule 1</span>
+      <div class="card-name">Étin<em>celle</em></div>
+      <span class="card-tagline">Faire le point, poser les bases</span>
+      <div class="card-price">1 800 €</div>
+      <div class="card-hours">10h en face à face<br />+ 10h de travail intersession</div>
+      <div class="features-list">
+        <div class="feature-item"><div class="feature-dot"></div>Exploration de tes valeurs et ressources</div>
+        <div class="feature-item"><div class="feature-dot"></div>Identification de tes compétences clés</div>
+        <div class="feature-item"><div class="feature-dot"></div>Pistes de projet professionnel</div>
+        <div class="feature-item"><div class="feature-dot"></div>Document de synthèse personnalisé</div>
+        <div class="feature-item"><div class="feature-dot"></div>Éligible CPF · 150 € reste à charge</div>
+      </div>
+      <a href="https://wa.me/33675184405?text=Bonjour%20Fairouz%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20programme%20Se%20donner%20des%20elles" class="card-cta card-cta-outline">Démarrer avec Étincelle →</a>
+    </div>
+
+    <!-- ENVOL  FEATURED -->
+    <div class="card featured">
+      <span class="card-badge">⭐ Recommandée</span>
+      <div class="card-name">En<em>vol</em></div>
+      <span class="card-tagline">Le bilan complet pour trouver ton cap</span>
+      <div class="card-price">2 600 €</div>
+      <div class="card-hours">15h en face à face<br />+ 12h de travail intersession</div>
+      <div class="features-list">
+        <div class="feature-item"><div class="feature-dot"></div>Tout ce qu'inclut Étincelle</div>
+        <div class="feature-item"><div class="feature-dot"></div>Exploration approfondie de l'Ikigaï</div>
+        <div class="feature-item"><div class="feature-dot"></div>Construction d'un projet concret et réaliste</div>
+        <div class="feature-item"><div class="feature-dot"></div>Plan d'action détaillé</div>
+        <div class="feature-item"><div class="feature-dot"></div>Accompagnement sur 3 à 4 mois</div>
+        <div class="feature-item"><div class="feature-dot"></div>Éligible CPF · 1 600 € finançables</div>
+      </div>
+      <a href="https://wa.me/33675184405?text=Bonjour%20Fairouz%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20programme%20Se%20donner%20des%20elles" class="card-cta card-cta-filled">Démarrer avec Envol →</a>
+    </div>
+
+    <!-- PLEIN VOL -->
+    <div class="card">
+      <span class="card-badge">Formule 3</span>
+      <div class="card-name">Plein <em>vol</em></div>
+      <span class="card-tagline">L'expérience complète avec phase d'activation</span>
+      <div class="card-price">3 200 €</div>
+      <div class="card-hours">18h en face à face<br />+ 14h de travail intersession</div>
+      <div class="features-list">
+        <div class="feature-item"><div class="feature-dot"></div>Tout ce qu'inclut Envol</div>
+        <div class="feature-item"><div class="feature-dot"></div>Phase d'activation intuitive</div>
+        <div class="feature-item"><div class="feature-dot"></div>Débriefing Golden (profil de personnalité)</div>
+        <div class="feature-item"><div class="feature-dot"></div>Séance de reconnexion à soi en profondeur</div>
+        <div class="feature-item"><div class="feature-dot"></div>Jusqu'à 24h selon tes besoins</div>
+        <div class="feature-item"><div class="feature-dot"></div>Éligible CPF · 1 600 € finançables</div>
+      </div>
+      <a href="https://wa.me/33675184405?text=Bonjour%20Fairouz%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20programme%20Se%20donner%20des%20elles" class="card-cta card-cta-outline">Démarrer avec Plein vol →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── FINANCEMENT ── -->
+<div class="section">
+  <div class="divider"></div>
+  <h2>Financement & <em>accès</em></h2>
+  <p>Plusieurs dispositifs sont disponibles selon ta situation.</p>
+  <div class="financement-grid">
+    <div class="financement-card">
+      <h3>Financements disponibles</h3>
+      <p>✓ <strong>CPF</strong>  Mon Compte Formation (salariés : 150 € à votre charge)</p>
+      <p>✓ <strong>OPCO</strong> selon votre branche professionnelle</p>
+      <p>✓ <strong>France Travail</strong> pour les demandeurs d'emploi</p>
+      <p>✓ <strong>Financement entreprise</strong> selon votre accord RH</p>
+      <div style="margin-top:16px;">
+        <span class="badge">CPF</span>
+        <span class="badge">Qualiopi</span>
+        <span class="badge">OPCO</span>
+      </div>
+    </div>
+    <div class="financement-card">
+      <h3>Modalités pratiques</h3>
+      <p>📍 <strong>Présentiel</strong> aux alentours de Neuilly-sur-Seine (92)<br />ou <strong>distanciel</strong> via Zoom</p>
+      <p>⏱ <strong>Délai d'accès</strong> : à partir de 15 jours après validation du devis</p>
+      <p>📋 <strong>Durée</strong> : 3 à 4 mois selon la formule choisie</p>
+      <p style="margin-top:16px;font-size:13px;color:var(--text-light);">Le programme peut aller jusqu'à 24h en face à face selon tes besoins.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ── RÉSULTATS ── -->
+<div class="section">
+  <div class="resultats">
+    <h2>Ce que tu repars avec</h2>
+    <div class="resultat-item"><div class="resultat-dot"></div><p>Une connaissance approfondie de toi-même et de tes ressources</p></div>
+    <div class="resultat-item"><div class="resultat-dot"></div><p>Un projet professionnel clair, aligné avec qui tu es vraiment</p></div>
+    <div class="resultat-item"><div class="resultat-dot"></div><p>La confiance pour le porter  et pour le défendre</p></div>
+    <div class="resultat-item"><div class="resultat-dot"></div><p>Un document de synthèse complet pour passer à l'action</p></div>
+    <div class="resultat-final">
+      <p>Et quelque chose de plus difficile à nommer  mais que toutes mes clientes reconnaissent à la fin : <strong>le sentiment d'avoir enfin repris les rênes.</strong></p>
+    </div>
+  </div>
+</div>
+
+<!-- ── CTA FINAL ── -->
+<section class="cta-section">
+  <h2>On commence par<br /><em>un échange offert</em></h2>
+  <p>30 minutes, sans engagement, pour voir si ce parcours est fait pour toi et choisir la formule qui te correspond.</p>
+  <a href="https://wa.me/33675184405?text=Bonjour%20Fairouz%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20programme%20Se%20donner%20des%20elles" class="btn-primary">Me contacter sur WhatsApp</a>
+</section>
+
+<script>
+    // Auto-resize pour Wix iFrame
+    function resizeParent() {
+      var height = document.body.scrollHeight;
+      window.parent.postMessage(JSON.stringify({type: "wix-iframe-height", height: height}), "*");
+    }
+    window.addEventListener("load", resizeParent);
+    window.addEventListener("resize", resizeParent);
+    setTimeout(resizeParent, 500);
+    setTimeout(resizeParent, 1500);
+  </script>
+</body>
+</html>
+
